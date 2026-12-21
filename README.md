@@ -1,8 +1,8 @@
 # proofkit
 
-![A proofkit-composited capture of a synthetic macOS app window](docs/assets/proofkit-demo.png)
+![A proofkit-composited capture of Pond Explore](docs/assets/proofkit-demo.png)
 
-*A proofkit-composited still using a synthetic captured window and the built-in neutral gradient.*
+*A proofkit-composited capture of [Pond](https://github.com/raphaelsalaja/pond) Explore running against disposable demo data.*
 
 Deterministic proof-media composition for macOS desktop apps.
 
@@ -126,12 +126,15 @@ Current scope is macOS desktop proof infrastructure. Windows and Linux need sepa
 ```bash
 npm install
 npm test
-npm run generate:demo
 ```
 
-`generate:demo` rebuilds the committed documentation images in `docs/assets/`; run it after intentional presentation changes.
-
 The repository currently uses the GitHub-sourced package directly in consuming apps. `scripts/sync-into.mjs` exists for maintaining generated vendor copies during early dogfooding; normal consumers should prefer a versioned package dependency once npm publishing is available.
+
+## Acknowledgements
+
+Parts of proofkit began as an extraction and generalization of the MIT-licensed framed proof-capture pipeline in [Pond](https://github.com/raphaelsalaja/pond). [Raphael Salaja](https://github.com/raphaelsalaja) added Pond's original framed PR proof capture tool in [Pond #536](https://github.com/raphaelsalaja/pond/pull/536). Raphael's copyright notice is retained in [`LICENSE`](LICENSE).
+
+The documentation imagery shows Pond running against disposable fixture data. Its backdrop is synthetic artwork created for these docs, not operating-system wallpaper or the separate Tiburon image used in some downstream proof setups.
 
 ## License
 

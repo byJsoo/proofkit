@@ -19,7 +19,7 @@ await writeFile('proof.png', result.image)
 
 The default canvas is `2240 × 1400`. Pass `canvas: { width, height }` for a different output size. The result also contains the normalized `crop` and computed `layout`, which adapters can reuse for video or manifest metadata.
 
-![A full proofkit still](assets/proofkit-demo.png)
+![A full proofkit still of Pond Explore](assets/proofkit-demo.png)
 
 ## Crop geometry
 
@@ -28,13 +28,13 @@ A crop is expressed in logical window coordinates:
 ```js
 const result = await composeStill(windowPng, {
   content: { width: 1440, height: 900 },
-  crop: { x: 0, y: 0, width: 1000 },
+  crop: { x: 280, y: 80, width: 840 },
 })
 ```
 
 `normalizeCrop` fills missing dimensions and clamps the rectangle to the content bounds. `frameLayout` then scales the full window so the requested crop fits the canvas' content area. This means focused crops intentionally enlarge the surrounding window geometry instead of cutting out an unrelated floating rectangle.
 
-![A focused crop composed by proofkit](assets/proofkit-crop.png)
+![A focused crop of the Pond command menu composed by proofkit](assets/proofkit-crop.png)
 
 Use the geometry helpers when an adapter needs to crop native pixels itself:
 
@@ -61,7 +61,7 @@ const pair = await composePair(beforeStill.image, afterStill.image, {
 await writeFile('before-after.png', pair)
 ```
 
-![A before and after pair composed by proofkit](assets/proofkit-pair.png)
+![A before and after pair of the Pond Library and command menu composed by proofkit](assets/proofkit-pair.png)
 
 For review readability, pair the same window size, crop, theme, wallpaper, and canvas whenever the comparison is meant to isolate an app-state change.
 
@@ -83,9 +83,9 @@ The shared chrome options are:
 | `shadow` | Tune near/far shadow offset, blur, and opacity. |
 | `edgeOpacity` | Tune the light-theme outer edge opacity. |
 
-![Dark edge treatment around captured light app content](assets/proofkit-dark.png)
+![Pond Library in dark mode with proofkit dark edge treatment](assets/proofkit-dark.png)
 
-The dark-theme example above intentionally keeps the same captured light app content: `theme` controls proofkit's frame treatment, while the app adapter remains responsible for putting the real app into light or dark mode.
+The dark-theme example above shows Pond after its adapter put the real app into dark mode. `theme` still controls only proofkit's frame treatment; application appearance remains adapter-owned.
 
 ## Determinism checklist
 
