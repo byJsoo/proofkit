@@ -1,0 +1,18 @@
+name: Feature request
+description: An idea or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Start from the friction, not the solution. What are you trying to do that is hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed direction
+      description: Optional. Describe the shape of the solution if you have one; leave blank if you only know the problem.
+    validations:
+      required: false
