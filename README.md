@@ -1,5 +1,9 @@
 # proofkit
 
+![A proofkit-composited capture of a synthetic macOS app window](docs/assets/proofkit-demo.png)
+
+*A proofkit-composited still using a synthetic captured window and the built-in neutral gradient.*
+
 Deterministic proof-media composition for macOS desktop apps.
 
 proofkit helps app-specific capture harnesses produce consistent stills and clips: framed window geometry, crop math, wallpaper compositing, macOS-style chrome, shadows, before/after pairs, and H.264 video composition. It is the shared media core for desktop proof captures, not a complete capture harness by itself.
@@ -25,6 +29,14 @@ proofkit deliberately does **not** own:
 - native activation and window-correctness hooks that must compile into an app
 
 Electron, Tauri/WKWebView, and native desktop apps have different windowing and capture behavior. A correct adapter therefore stays close to the app framework; proofkit keeps the visual media pipeline consistent underneath it.
+
+## Documentation
+
+- [Documentation index](docs/README.md) — the mental model, capability map, and demo assets.
+- [Composition and presentation](docs/composition.md) — stills, crop geometry, wallpaper, chrome, themes, and before/after pairs.
+- [Video pipelines](docs/video.md) — encoded frame sequences and raw bitmap streaming.
+- [Adapters and scenarios](docs/adapters.md) — lifecycle ownership, the scenario contract, manifests, and privacy boundaries.
+- [`contract.d.ts`](contract.d.ts) — the public TypeScript types.
 
 ## Install
 
@@ -114,7 +126,10 @@ Current scope is macOS desktop proof infrastructure. Windows and Linux need sepa
 ```bash
 npm install
 npm test
+npm run generate:demo
 ```
+
+`generate:demo` rebuilds the committed documentation images in `docs/assets/`; run it after intentional presentation changes.
 
 The repository currently uses the GitHub-sourced package directly in consuming apps. `scripts/sync-into.mjs` exists for maintaining generated vendor copies during early dogfooding; normal consumers should prefer a versioned package dependency once npm publishing is available.
 
