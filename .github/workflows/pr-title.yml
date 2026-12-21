@@ -1,0 +1,32 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional:
+    name: Title is a conventional commit
+    runs-on: ubuntu-latest
+    steps:
+      # The title becomes the squash commit on main, so it is enforced here.
+      # Format: type(optional-scope): lowercase description. `!` before the
+      # colon marks a breaking change. Dependency bots that cannot match this
+      # format should be configured with conventional-commit messages instead.
+      - name: Check title format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|refactor|docs|test|build|chore|ci|style|revert)(\([a-z0-9/._-]+\))?!?: [a-z0-9].*[^.]$'
+          if [[ "$TITLE" =~ $pattern ]]; then
+            echo "ok: $TITLE"
+          else
+            echo "::error::Title '$TITLE' is not a conventional commit."
+            echo "Expected: type(scope): lowercase description, no trailing period."
+            echo "Types: feat fix perf refactor docs test build chore ci style revert"
+            echo "Example: fix(core): keep cropped windows inside the frame"
+            exit 1
+          fi

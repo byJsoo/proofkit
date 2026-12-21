@@ -1,0 +1,25 @@
+name: Bug report
+description: Something broken or misbehaving
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what happened instead. One short paragraph beats a long one.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Error text, generated images, encoding metadata, or a minimal reproduction. Paste directly, no links that expire.
+    validations:
+      required: false
+  - type: input
+    id: area
+    attributes:
+      label: Where?
+      description: Media composition, video encoding, contract/types, packaging, documentation, or adapter integration.
+    validations:
+      required: false
