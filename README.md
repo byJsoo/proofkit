@@ -134,7 +134,7 @@ The repository currently uses the GitHub-sourced package directly in consuming a
 
 Parts of proofkit began as an extraction and generalization of the MIT-licensed framed proof-capture pipeline in [Pond](https://github.com/raphaelsalaja/pond). [Raphael Salaja](https://github.com/raphaelsalaja) added Pond's original framed PR proof capture tool in [Pond #536](https://github.com/raphaelsalaja/pond/pull/536). Raphael's copyright notice is retained in [`LICENSE`](LICENSE).
 
-The documentation imagery shows Pond running against disposable fixture data. Its backdrop is synthetic artwork created for these docs, not operating-system wallpaper or the separate Tiburon image used in some downstream proof setups.
+The documentation imagery shows Pond running against disposable fixture data. Its backdrop is synthetic artwork created for these docs, not an operating system wallpaper.
 
 ## License
 
