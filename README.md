@@ -1,5 +1,9 @@
 # proofkit
 
+![A proofkit-composited capture of Pond Explore](docs/assets/proofkit-demo.png)
+
+*A proofkit-composited capture of [Pond](https://github.com/raphaelsalaja/pond) Explore running against disposable demo data.*
+
 Deterministic proof-media composition for macOS desktop apps.
 
 proofkit helps app-specific capture harnesses produce consistent stills and clips: framed window geometry, crop math, wallpaper compositing, macOS-style chrome, shadows, before/after pairs, and H.264 video composition. It is the shared media core for desktop proof captures, not a complete capture harness by itself.
@@ -25,6 +29,14 @@ proofkit deliberately does **not** own:
 - native activation and window-correctness hooks that must compile into an app
 
 Electron, Tauri/WKWebView, and native desktop apps have different windowing and capture behavior. A correct adapter therefore stays close to the app framework; proofkit keeps the visual media pipeline consistent underneath it.
+
+## Documentation
+
+- [Documentation index](docs/README.md) — the mental model, capability map, and demo assets.
+- [Composition and presentation](docs/composition.md) — stills, crop geometry, wallpaper, chrome, themes, and before/after pairs.
+- [Video pipelines](docs/video.md) — encoded frame sequences and raw bitmap streaming.
+- [Adapters and scenarios](docs/adapters.md) — lifecycle ownership, the scenario contract, manifests, and privacy boundaries.
+- [`contract.d.ts`](contract.d.ts) — the public TypeScript types.
 
 ## Install
 
@@ -117,6 +129,12 @@ npm test
 ```
 
 The repository currently uses the GitHub-sourced package directly in consuming apps. `scripts/sync-into.mjs` exists for maintaining generated vendor copies during early dogfooding; normal consumers should prefer a versioned package dependency once npm publishing is available.
+
+## Acknowledgements
+
+Parts of proofkit began as an extraction and generalization of the MIT-licensed framed proof-capture pipeline in [Pond](https://github.com/raphaelsalaja/pond). [Raphael Salaja](https://github.com/raphaelsalaja) added Pond's original framed PR proof capture tool in [Pond #536](https://github.com/raphaelsalaja/pond/pull/536). Raphael's copyright notice is retained in [`LICENSE`](LICENSE).
+
+The documentation imagery shows Pond running against disposable fixture data. Its backdrop is synthetic artwork created for these docs, not operating-system wallpaper or the separate Tiburon image used in some downstream proof setups.
 
 ## License
 
